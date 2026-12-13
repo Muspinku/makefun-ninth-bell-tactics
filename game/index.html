@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE NINTH BELL — Turn-Based Tactics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="board" width="1280" height="800" aria-label="THE NINTH BELL tactics board"></canvas>
+
+    <header id="topbar">
+      <div class="brand">
+        <strong>🔔 THE NINTH BELL</strong>
+        <span id="stageName">Stage 1 · Flooded Nave</span>
+      </div>
+      <div id="turnOrder" aria-label="Initiative turn order"></div>
+      <div class="top-meta">
+        <span id="turnLabel">TURN 1/8</span>
+        <span id="scoreLabel">SCORE 0</span>
+      </div>
+    </header>
+    <div id="objective" role="status"></div>
+
+    <aside id="sidePanel">
+      <section id="unitCard" class="panel"></section>
+      <section id="previewPanel" class="panel preview idle"></section>
+      <nav id="actions" aria-label="Unit actions">
+        <button id="attackBtn" type="button">⚔ Attack [1]</button>
+        <button id="skillBtn" type="button">✦ Skill [2]</button>
+        <button id="endBtn" type="button">End Turn [E]</button>
+        <button id="helpBtn" type="button">Help [H]</button>
+        <button id="muteBtn" type="button">🔊 Sound [M]</button>
+        <button id="restartBtn" type="button">Restart Stage [R]</button>
+      </nav>
+      <section class="panel legend">
+        <strong>Read the board</strong>
+        <span><i class="sw move"></i>Move range</span>
+        <span><i class="sw danger"></i>Telegraph — lands next turn</span>
+        <span><i class="sw flood"></i>Flood — pushed in = swept away</span>
+        <span><i class="sw high"></i>High ground +25% DMG</span>
+        <span><i class="sw pillar"></i>Pillar blocks straight shots</span>
+      </section>
+      <section id="logPanel" class="panel" aria-label="Battle log"></section>
+    </aside>
+
+    <section id="titleScreen" class="overlay">
+      <div class="title-card">
+        <p class="eyebrow">TURN-BASED TACTICS · 3 STAGES · DETERMINISTIC</p>
+        <h1>THE NINTH BELL</h1>
+        <p class="hook">Four bell-keepers hold a flooded abbey grid: read every raider's
+          intent, shove them into the flood, and ring all three stages clear.</p>
+        <ul class="title-points">
+          <li>⚔ Exact damage preview — no dice, positioning is the weapon</li>
+          <li>◎ Red telegraphs land next turn: step out, or hide by a pillar</li>
+          <li>~ Push raiders into floodwater for instant hazard kills</li>
+        </ul>
+        <button id="startBtn" type="button">▶ Ring the Bell — Start Stage 1</button>
+        <p class="controls-line">Mouse: select · move · attack &nbsp;|&nbsp; WASD/arrows + Enter &nbsp;|&nbsp;
+          Tab next keeper · 1 attack · 2 skill · E end turn · H help · M mute · R restart</p>
+      </div>
+    </section>
+
+    <section id="stageModal" class="overlay modal">
+      <div class="modal-card">
+        <h2 id="modalTitle">STAGE CLEARED</h2>
+        <div id="modalBody"></div>
+        <div class="modal-actions">
+          <button id="nextStageBtn" type="button">Next Stage ▶</button>
+          <button id="restartStageBtn" type="button">Restart Stage</button>
+          <button id="restartRunBtn" type="button">Restart Run</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="helpModal" class="overlay modal">
+      <div class="modal-card help-card">
+        <h2>How to hold the abbey</h2>
+        <p><b>Goal:</b> defeat every raider (stage 3: the Bell-Thief) before the turn limit.
+          Lose if all four keepers fall or time runs out. Score rewards turns left,
+          survivors and flood kills. Keepers heal between stages.</p>
+        <p><b>Turns:</b> initiative interleaves both sides by SPD (bar on top). Each unit has
+          2 AP: move 1 AP, attack or skill 1 AP, in any order. Double move is allowed;
+          one attack per activation. Skills cool down for 2 turns.</p>
+        <p><b>Terrain:</b> high ground gives +25% damage, +1 ranged range and -2 damage taken
+          from below. Pillars block straight shots and halve area damage beside them.
+          Flood cannot be walked on — a pushed unit is SWEPT AWAY (boss takes 12).
+          Oilfire leaves burning tiles: 2 damage a turn for 2 turns.</p>
+        <p><b>Intent:</b> icons over raiders show their plan. Red telegraph zones
+          (Doorward sweep, Rain Mortar 2x2, Bell-Thief cross) land on that raider's
+          next turn — move out or take cover.</p>
+        <p><b>Keepers:</b> Mason shoves into flood · Sparrow shoots straight lines and
+          pierces cover · Oilwright arcs fire over pillars · Bellringer slows raiders
+          and swaps allies to safety with +1 AP.</p>
+        <p><b>Controls:</b> click to select/move/attack · WASD or arrows + Enter/Space ·
+          Tab next keeper · 1 attack · 2 skill · 3/E end turn · H help · M mute · R restart.</p>
+        <button id="closeHelpBtn" type="button">Back to the board</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
