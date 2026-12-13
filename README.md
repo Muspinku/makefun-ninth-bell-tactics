@@ -1,8 +1,8 @@
 # 🔔 THE NINTH BELL — Turn-Based Tactics
 
 [![make.fun bounty](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
-[![rank](https://make.fun/badge/Muspinku/makefun-ninth-bell-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
-[![reward](https://make.fun/badge/Muspinku/makefun-ninth-bell-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Muspinku/makefun-ninth-bell-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Muspinku/makefun-ninth-bell-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 
 **Four bell-keepers hold a flooded abbey grid: read every raider's intent, shove them into the flood, and ring all three stages clear.**
 
